@@ -1,10 +1,10 @@
 {
   "hero": {
-    "status": "Backend Software Engineer · @Policybazaar - DocPrime",
     "headlineStart": "Building",
     "headlineHighlight": "health-tech systems",
     "headlineEnd": "& AI-powered features.",
     "intro": "I'm **Abhishek Singh** — a backend software engineer at *Policybazaar*, building Java and Spring Boot services for DocPrime's healthcare and wellness platform. I work across APIs, data models, partner integrations, and AI-powered health features.",
+    "status": "Backend Software Engineer · @Policybazaar - DocPrime",
     "resumeLabel": "Download Resume"
   },
   "terminal": {
@@ -12,12 +12,12 @@
   },
   "stats": [
     {
-      "value": "Live",
-      "label": "DocPrime Health Platform"
-    },
-    {
       "value": "AI",
       "label": "Biometrics & Health Reports"
+    },
+    {
+      "value": "Live",
+      "label": "DocPrime Health Platform"
     },
     {
       "value": "RAG",
@@ -60,8 +60,8 @@
       },
       {
         "role": "AI Coding & Developer Productivity",
-        "company": "Internal Engineering Work",
-        "period": "Ongoing",
+        "company": "Coding Jr",
+        "period": "3 Months",
         "summary": "Build AI coding agents, automated code-review workflows, and internal sessions that help developers use AI effectively in their daily work.",
         "bullets": [],
         "tags": [
