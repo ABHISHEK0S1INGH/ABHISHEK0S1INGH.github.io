@@ -34,8 +34,19 @@ html,
 body {
   min-height: 100%;
   max-width: 100%;
-  overflow-x: hidden;
   background: #08101e;
+}
+
+/* Hide horizontal overflow without breaking position: sticky.
+   `hidden` on <body> (when <html> also sets overflow) turns body into a
+   scroll container that never scrolls, so the sticky mobile header would
+   scroll away with the page. `clip` hides overflow without doing that. */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: clip;
 }
 
 body {
