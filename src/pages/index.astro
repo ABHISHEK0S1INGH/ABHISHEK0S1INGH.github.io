@@ -10,7 +10,7 @@ import HorizontalCard from "../components/HorizontalCard.astro";
     <section class="space-y-6 pt-2">
 
       <!-- Live status -->
-      <div class="inline-flex items-center gap-2 liquid-glass-pill px-4 py-2 text-xs font-semibold text-emerald-300">
+      <div class="hero-status inline-flex items-center gap-2 liquid-glass-pill px-4 py-2 text-xs font-semibold text-emerald-300">
         <span class="relative flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -20,7 +20,7 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 
       <!-- Main headline -->
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
-        Building <span style="background:linear-gradient(135deg,#38bdf8,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+        Building <span class="hero-gradient-text">
           scalable microservices
         </span>
         <br/>& distributed systems.
@@ -32,7 +32,7 @@ import HorizontalCard from "../components/HorizontalCard.astro";
       </p>
 
       <!-- CTA Buttons -->
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="hero-actions flex flex-wrap items-center gap-3">
         <a
           href={`${import.meta.env.BASE_URL}resume.pdf`}
           target="_blank" rel="noopener"
@@ -56,7 +56,7 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 
       <!-- Code Terminal (Liquid Glass) -->
       <div class="liquid-terminal overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-3 border-b border-white/10">
+        <div class="code-window-meta flex items-center justify-between px-5 py-3 border-b border-white/10">
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
             <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>

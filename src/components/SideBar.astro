@@ -6,8 +6,8 @@ const { sideBarActiveItemID } = Astro.props;
 ---
 
 <div class="drawer-side z-40">
-  <label for="my-drawer" class="drawer-overlay backdrop-blur-sm"></label>
-    <aside class="glass-sidebar h-auto min-h-full w-[19rem] text-base-content flex flex-col">
+  <label for="my-drawer" class="drawer-overlay"></label>
+  <aside class="glass-sidebar h-auto min-h-full w-[min(19rem,calc(100vw-2rem))] text-base-content flex flex-col">
     <!-- Theme toggle -->
     <div class="flex justify-end px-4 pt-4">
       <ThemeToggle />
