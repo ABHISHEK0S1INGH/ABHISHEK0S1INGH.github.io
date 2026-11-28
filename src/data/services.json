@@ -1,0 +1,52 @@
+{
+  "title": "Services & Capabilities",
+  "intro": "I help engineering teams, startups, and founders design and ship production-ready systems — scalable backend microservices, AI agents, and mobile applications.",
+  "items": [
+    {
+      "title": "Backend Microservices & REST APIs",
+      "image": "/springg.jpg",
+      "description": "Production-ready REST and microservice architectures with Spring Boot or FastAPI. JWT security, PostgreSQL/MySQL models, Redis caching, Kafka logging, Docker, and Swagger docs.",
+      "inquirySubject": "Service Inquiry: Backend Microservices",
+      "badge": "PRIMARY",
+      "tags": ["Spring Boot", "FastAPI", "Kafka", "PostgreSQL", "Docker", "JWT"]
+    },
+    {
+      "title": "AI Agent & LLM Workflows",
+      "image": "/aigent.jpeg",
+      "description": "Custom task-oriented AI agents, RAG pipelines, and automated LLM workflows with tool calling and guardrails for domain-specific automation.",
+      "inquirySubject": "Service Inquiry: AI Agents",
+      "badge": "HOT",
+      "tags": ["Python", "LLMs", "RAG", "Function Calling", "Automation"]
+    },
+    {
+      "title": "Machine Learning & Data Pipelines",
+      "image": "/machine-learning.jpg",
+      "description": "End-to-end data pipelines, biometric analysis (rPPG), predictive modeling, and model serving as low-latency microservices.",
+      "inquirySubject": "Service Inquiry: Machine Learning",
+      "badge": "",
+      "tags": ["Scikit-learn", "Python", "Data Modeling", "Inference APIs"]
+    },
+    {
+      "title": "Cross-Platform Mobile Apps (Flutter)",
+      "image": "/flutter.jpeg",
+      "description": "Modern mobile applications with Flutter & Dart — responsive UI, state management, seamless REST API integration, and offline persistence.",
+      "inquirySubject": "Service Inquiry: Flutter App",
+      "badge": "",
+      "tags": ["Flutter", "Dart", "REST Client", "State Management"]
+    },
+    {
+      "title": "Modern Web Applications",
+      "image": "/website.png",
+      "description": "Fast, responsive, SEO-optimized web applications and landing pages built with Astro, TailwindCSS, and modern JavaScript frameworks.",
+      "inquirySubject": "Service Inquiry: Web Development",
+      "badge": "",
+      "tags": ["Astro", "TailwindCSS", "TypeScript", "Responsive UI"]
+    }
+  ],
+  "cta": {
+    "title": "Need a tailored solution?",
+    "text": "Whether you need an API designed from scratch, system architecture review, or full-stack feature delivery — let's talk.",
+    "buttonLabel": "Start a Conversation",
+    "inquirySubject": "General Project Inquiry"
+  }
+}

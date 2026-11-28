@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "status": "Backend Software Engineer · Policybazaar / DocPrime",
+    "headlineStart": "Building",
+    "headlineHighlight": "health-tech systems",
+    "headlineEnd": "& AI-powered features.",
+    "intro": "I'm **Abhishek Singh** — a backend software engineer at *Policybazaar*, building Java and Spring Boot services for DocPrime's healthcare and wellness platform. I work across APIs, data models, partner integrations, and AI-powered health features.",
+    "resumeLabel": "Download Resume",
+    "projectsLabel": "View Projects"
+  },
+  "terminal": {
+    "filename": "ConsultationController.java",
+    "tagline": "Spring Boot · MySQL · AI",
+    "code": "@RestController\n@RequestMapping(\"/api/v1/consultations\")\npublic class ConsultationController {\n\n  @PostMapping(\"/book\")\n  public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest req) {\n    // Integrate partners, persist health data, explain results with AI\n    return ResponseEntity.ok(bookingService.process(req));\n  }\n}"
+  },
+  "stats": [
+    { "value": "Live", "label": "DocPrime Health Platform" },
+    { "value": "AI", "label": "Biometrics & Health Reports" },
+    { "value": "RAG", "label": "On-Premise AI Assistant" },
+    { "value": "APIs", "label": "Partners & Mobile Experiences" }
+  ],
+  "architecture": {
+    "title": "System Architecture",
+    "subtitle": "How I design high-reliability distributed systems",
+    "flowTitle": "Microservice Request Flow",
+    "flowBadge": "Event-Driven",
+    "nodes": [
+      { "label": "Client Apps", "sub": "Web / Mobile" },
+      { "label": "API Gateway", "sub": "JWT + Rate Limit" },
+      { "label": "Spring Boot", "sub": "Business Logic" },
+      { "label": "Kafka + DB", "sub": "PostgreSQL / Redis" }
+    ],
+    "description": "Clean APIs, thoughtful database schemas, secure partner integrations, and AI-assisted health experiences — designed for a production wellness platform.",
+    "stackTitle": "Core Tech Stack",
+    "stack": ["Java", "Spring Boot", "MySQL", "Python", "FastAPI", "Ollama / LLMs", "RAG", "REST APIs", "Git / Bitbucket"],
+    "stackLinkLabel": "Full Background & Skills →"
+  },
+  "experience": {
+    "title": "Work Experience",
+    "linkLabel": "Full Timeline →",
+    "items": [
+      {
+        "role": "Software Engineer (Backend)",
+        "company": "Policybazaar · DocPrime",
+        "period": "Present · Gurugram",
+        "summary": "",
+        "bullets": [
+          "Build **Java and Spring Boot REST APIs** for the DocPrime mobile app and its healthcare and wellness features.",
+          "Design and migrate **MySQL database schemas**, with clean data models and production-ready integrations.",
+          "Integrate partner platforms including **Hubble Money** and Lenskart through SDKs, APIs, deep links, and coupon management.",
+          "Develop **Aisha** biometric health services, an on-premise Ollama/RAG assistant, and AI coding-review workflows."
+        ],
+        "tags": ["Java", "Spring Boot", "MySQL", "Python", "FastAPI", "Ollama", "RAG", "REST APIs"]
+      },
+      {
+        "role": "AI Coding & Developer Productivity",
+        "company": "Internal Engineering Work",
+        "period": "Ongoing",
+        "summary": "Build AI coding agents, automated code-review workflows, and internal sessions that help developers use AI effectively in their daily work.",
+        "bullets": [],
+        "tags": ["Python", "Ollama", "LLMs", "RAG", "Code Review"]
+      }
+    ]
+  },
+  "featured": {
+    "title": "Featured Projects",
+    "linkLabel": "All Projects →"
+  },
+  "cta": {
+    "title": "Ready to build something impactful?",
+    "text": "Building reliable health-tech products and AI-powered developer tools at the intersection of backend engineering and intelligent systems."
+  }
+}

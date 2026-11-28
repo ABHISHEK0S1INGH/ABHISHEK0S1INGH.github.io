@@ -6,12 +6,12 @@ const blogSchema = z.object({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    updatedDate: z.string().optional(),
+    // Text, but tolerate an unquoted YAML date (parsed as a Date) instead of failing the build.
+    updatedDate: z.union([z.string(), z.date().transform((d) => d.toISOString().slice(0, 10))]).optional(),
     heroImage: z.string().optional(),
     badge: z.string().optional(),
-    tags: z.array(z.string()).refine(items => new Set(items).size === items.length, {
-        message: 'tags must be unique',
-    }).optional(),
+    // Duplicates are merged rather than rejected, so a repeated tag cannot break the build.
+    tags: z.array(z.string()).transform((items) => [...new Set(items)]).optional(),
 });
 
 const storeSchema = z.object({

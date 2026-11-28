@@ -234,6 +234,9 @@ body {
     padding: 1rem;
     font-size: 0.68rem;
     line-height: 1.8;
+    /* Wrap long code lines on phones instead of scrolling sideways */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .liquid-terminal .pl-10,

@@ -1,0 +1,44 @@
+{
+  "title": "Featured Projects",
+  "intro": "Backend microservices, data pipelines, and machine learning systems I've designed and shipped.",
+  "items": [
+    {
+      "title": "Aisha — Biometric Health Assistant",
+      "image": "/aisha.jpg",
+      "description": "FastAPI health service that analyses vital signs from a camera, detects emotion, analyses skin, and generates automated PDF health reports.",
+      "url": "https://github.com/ABHISHEK0S1INGH/AiSHA---Personal-Health-Assistant",
+      "badge": "PRODUCTION LIVE",
+      "tags": ["FastAPI", "Python", "Kafka", "AWS", "JWT", "Biometrics", "rPPG"],
+      "featured": true
+    },
+    {
+      "title": "Deal of the Day — DocPrime",
+      "image": "/website.png",
+      "description": "DocPrime app module combining partner deals from MySQL with products pulled from the Hubble API, including personalised share messages.",
+      "url": "https://www.linkedin.com/in/abhishek0s1ingh/",
+      "badge": "DOC PRIME",
+      "tags": ["Java", "Spring Boot", "MySQL", "Hubble API", "Partner Integrations"],
+      "featured": true
+    },
+    {
+      "title": "Machine Learning Prediction App",
+      "image": "/machine-learning.jpg",
+      "description": "Interactive ML application with Streamlit — upload CSVs, run automated feature preprocessing, model inference, and visualize predictions in real time.",
+      "url": "https://github.com/ABHISHEK0S1INGH/Machine-Learning-Prediction-App",
+      "badge": "",
+      "tags": ["Streamlit", "Python", "Scikit-Learn", "Data Visualization"],
+      "featured": false
+    },
+    {
+      "title": "Real Estate Price Predictor",
+      "image": "/hourse_price.png",
+      "description": "End-to-end ML pipeline covering EDA, correlation profiling, missing-value handling, feature scaling, and regression model evaluation in Jupyter.",
+      "url": "https://github.com/ABHISHEK0S1INGH/House_Price_Predictor",
+      "badge": "",
+      "tags": ["Python", "Jupyter", "Scikit-Learn", "Regression Analysis"],
+      "featured": false
+    }
+  ],
+  "moreLabel": "More Repositories on GitHub →",
+  "moreUrl": "https://github.com/ABHISHEK0S1INGH?tab=repositories"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Curriculum Vitae",
+  "subtitle": "Backend Software Engineer · Health-tech & AI Systems",
+  "downloadLabel": "Download PDF",
+  "summaryTitle": "Professional Summary",
+  "summary": "Backend software engineer at Policybazaar, working on DocPrime's healthcare and wellness platform. I build Java and Spring Boot APIs, MySQL data models, partner integrations, biometric health services, on-premise AI assistants, and developer productivity workflows.",
+  "experience": [
+    {
+      "title": "Software Engineer (Backend) — Policybazaar / DocPrime",
+      "subtitle": "Present · Gurugram",
+      "description": "Build Java and Spring Boot REST APIs and MySQL schemas for the DocPrime mobile app. Integrate partner SDKs and APIs including Hubble Money and Lenskart offers. Develop Aisha biometric analysis, PDF health reports, and an on-premise Ollama/RAG assistant. Build AI coding agents, automated code-review workflows, and internal AI enablement sessions."
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Technology — Information Technology",
+      "subtitle": "2021 – 2025 · Dr APJ Abdul Kalam Technical University, Lucknow",
+      "description": ""
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Machine Learning & Data Science Program",
+      "subtitle": "GeeksforGeeks · Apr 2024 – Sep 2024"
+    }
+  ],
+  "skills": [
+    { "label": "Backend & APIs", "skills": ["Java", "Spring Boot", "REST APIs", "MySQL", "Database Design", "Partner Integrations"] },
+    { "label": "AI & Health Tech", "skills": ["Python", "FastAPI", "Ollama", "LLMs", "RAG", "Biometrics", "PDF Reports"] },
+    { "label": "Developer Productivity", "skills": ["AI Coding Agents", "Automated Code Review", "VAPT / CVE Remediation", "AI Enablement"] },
+    { "label": "Tools & Collaboration", "skills": ["Git", "Bitbucket", "REST SDKs", "Deep Links", "Coupon Management"] }
+  ]
+}

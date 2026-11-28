@@ -1,0 +1,280 @@
+# Sveltia CMS configuration — https://sveltiacms.app/en/docs
+#
+# Sign in at /admin/ with a GitHub personal access token:
+#   Fine-grained token -> this repository only -> Contents: Read and write.
+# Every save is a commit to `main`, which triggers the GitHub Pages deploy,
+# so changes are live about a minute later.
+
+backend:
+  name: github
+  repo: ABHISHEK0S1INGH/ABHISHEK0S1INGH.github.io
+  branch: main
+  # No OAuth server is set up, so only token sign-in is offered.
+  auth_methods: [token]
+  commit_messages:
+    create: 'content: create {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+# Uploaded images and PDFs go to /public and are served from the site root,
+# matching the existing files (/profile.jpg, /resume.pdf, ...).
+media_folder: /public
+public_folder: /
+
+output:
+  json:
+    indent_style: space
+    indent_size: 2
+  # Quote every string in Markdown front matter. Unquoted, a value such as
+  # 2026-01-31 is read back as a date instead of text and fails the build.
+  yaml:
+    quote: double
+
+collections:
+  # ───────────────────────── Site-wide settings ─────────────────────────
+  - name: settings
+    label: Site Settings
+    files:
+      - name: site
+        label: Profile, Resume & Links
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: role, label: Role, widget: string, hint: Shown under your name in the sidebar. }
+          - { name: status, label: Status pill, widget: string, hint: Small pill under your role in the sidebar. }
+          - { name: profileImage, label: Profile photo, widget: image }
+          - { name: resume, label: Resume (PDF), widget: file, accept: .pdf, hint: Upload a new PDF to replace the resume behind every Download button. }
+          - { name: email, label: Email, widget: string }
+          - { name: github, label: GitHub URL, widget: string }
+          - { name: linkedin, label: LinkedIn URL, widget: string }
+          - { name: support, label: Support / tip URL, widget: string }
+          - { name: seoTitle, label: Browser tab title, widget: string }
+          - { name: seoDescription, label: Search description, widget: text }
+          - { name: copyright, label: Footer copyright, widget: string }
+          - { name: footerNote, label: Footer note, widget: string, required: false, hint: 'Use **double stars** for bold.' }
+
+  # ───────────────────────────── Pages ─────────────────────────────
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: src/data/home.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero
+            widget: object
+            fields:
+              - { name: status, label: Status pill, widget: string }
+              - { name: headlineStart, label: Headline start, widget: string }
+              - { name: headlineHighlight, label: Headline highlight, widget: string, hint: Shown with the colour gradient. }
+              - { name: headlineEnd, label: Headline second line, widget: string }
+              - { name: intro, label: Intro, widget: text, hint: 'Use **double stars** for bold and *single stars* for the blue accent.' }
+              - { name: resumeLabel, label: Resume button label, widget: string }
+              - { name: projectsLabel, label: Projects button label, widget: string }
+          - name: terminal
+            label: Code window
+            widget: object
+            fields:
+              - { name: filename, label: File name, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: code, label: Code, widget: text, hint: Plain code. Colours are added automatically; indent with spaces. }
+          - name: stats
+            label: Stat tiles
+            widget: list
+            summary: '{{value}} — {{label}}'
+            fields:
+              - { name: value, label: Value, widget: string }
+              - { name: label, label: Label, widget: string }
+          - name: architecture
+            label: Architecture section
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: subtitle, label: Subtitle, widget: string }
+              - { name: flowTitle, label: Flow card title, widget: string }
+              - { name: flowBadge, label: Flow card badge, widget: string, required: false }
+              - name: nodes
+                label: Flow steps
+                widget: list
+                summary: '{{label}}'
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: sub, label: Sub-label, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: stackTitle, label: Stack card title, widget: string }
+              - { name: stack, label: Tech stack, widget: list }
+              - { name: stackLinkLabel, label: Stack link label, widget: string }
+          - name: experience
+            label: Work experience section
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: linkLabel, label: Link label, widget: string }
+              - name: items
+                label: Roles
+                widget: list
+                summary: '{{role}} — {{company}}'
+                fields:
+                  - { name: role, label: Role, widget: string }
+                  - { name: company, label: Company, widget: string }
+                  - { name: period, label: Period / location, widget: string, required: false }
+                  - { name: summary, label: Summary paragraph, widget: text, required: false, hint: 'Optional. Supports **bold** and *accent*.' }
+                  - name: bullets
+                    label: Bullet points
+                    widget: list
+                    required: false
+                    field: { name: bullet, label: Bullet, widget: text, hint: 'Supports **bold** and *accent*.' }
+                  - { name: tags, label: Tags, widget: list, required: false }
+          - name: featured
+            label: Featured projects section
+            widget: object
+            hint: The cards shown here are the projects marked "Featured" on the Projects page.
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: linkLabel, label: Link label, widget: string }
+          - name: cta
+            label: Contact section
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: projects
+        label: Projects
+        file: src/data/projects.json
+        format: json
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: items
+            label: Projects
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Image, widget: image, required: false }
+              - { name: description, label: Description, widget: text }
+              - { name: url, label: Link URL, widget: string }
+              - { name: badge, label: Badge, widget: string, required: false }
+              - { name: tags, label: Tags, widget: list, required: false }
+              - { name: featured, label: Featured on home page, widget: boolean, default: false, required: false }
+          - { name: moreLabel, label: '"More" button label', widget: string }
+          - { name: moreUrl, label: '"More" button URL', widget: string, required: false }
+
+      - name: services
+        label: Services
+        file: src/data/services.json
+        format: json
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: items
+            label: Services
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Image, widget: image, required: false }
+              - { name: description, label: Description, widget: text }
+              - { name: inquirySubject, label: Email subject, widget: string, hint: Clicking the card opens an email to you with this subject. }
+              - { name: badge, label: Badge, widget: string, required: false }
+              - { name: tags, label: Tags, widget: list, required: false }
+          - name: cta
+            label: Bottom call to action
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: buttonLabel, label: Button label, widget: string }
+              - { name: inquirySubject, label: Email subject, widget: string }
+
+      - name: cv
+        label: CV / Resume page
+        file: src/data/cv.json
+        format: json
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: subtitle, label: Subtitle, widget: string }
+          - { name: downloadLabel, label: Download button label, widget: string }
+          - { name: summaryTitle, label: Summary heading, widget: string }
+          - { name: summary, label: Summary, widget: text, required: false }
+          - name: experience
+            label: Experience
+            widget: list
+            required: false
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: subtitle, label: Period / location, widget: string }
+              - { name: description, label: Description, widget: text, required: false }
+          - name: education
+            label: Education
+            widget: list
+            required: false
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: subtitle, label: Period / institution, widget: string }
+              - { name: description, label: Description, widget: text, required: false }
+          - name: certifications
+            label: Certifications
+            widget: list
+            required: false
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: subtitle, label: Issuer / dates, widget: string }
+          - name: skills
+            label: Skill groups
+            widget: list
+            required: false
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Group name, widget: string }
+              - { name: skills, label: Skills, widget: list }
+
+  # ───────────────────────────── Blog ─────────────────────────────
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text }
+      - { name: pubDate, label: Publish date, widget: datetime, type: date }
+      - { name: updatedDate, label: Updated date, widget: datetime, type: date, required: false }
+      - { name: heroImage, label: Hero image, widget: image, required: false }
+      - { name: badge, label: Badge, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false, hint: Duplicate tags are merged. }
+      - { name: body, label: Body, widget: markdown }
+
+  # ───────────────────────────── Store ─────────────────────────────
+  - name: store
+    label: Store items
+    label_singular: Store item
+    folder: src/content/store
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text }
+      - { name: custom_link_label, label: Link label, widget: string }
+      - { name: custom_link, label: Link URL, widget: string, required: false }
+      - { name: updatedDate, label: Updated date, widget: datetime, type: date }
+      - { name: pricing, label: Price, widget: string, required: false }
+      - { name: oldPricing, label: Old price, widget: string, required: false }
+      - { name: badge, label: Badge, widget: string, required: false }
+      - { name: checkoutUrl, label: Checkout URL, widget: string, required: false }
+      - { name: heroImage, label: Image, widget: image, required: false }
+      - { name: body, label: Body, widget: markdown }
