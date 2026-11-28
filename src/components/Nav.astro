@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+import site from "../data/site.json";
+
+// Section links point at the home page, so they work from every page.
+const home = import.meta.env.BASE_URL;
+const links = [
+  { href: `${home}#work`, label: "Work" },
+  { href: `${home}#experience`, label: "Experience" },
+  { href: `${home}#stack`, label: "Stack" },
+  { href: `${home}#education`, label: "Education" },
+  { href: `${home}#contact`, label: "Contact" },
+];
+const initials = site.name
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<div class="nav-shell">
+  <header class="nav" id="nav">
+    <a class="brand" href={home} aria-label={`${site.name}, home`}>
+      <span class="brand-mark" aria-hidden="true">{initials}</span>
+      <span>{site.name}</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <button class="icon-btn theme-btn" id="theme" type="button" aria-label="Switch colour theme">
+      <Icon name="sun" class="i-sun" />
+      <Icon name="moon" class="i-moon" />
+    </button>
+    {site.resume && <a class="nav-cta" href={site.resume}>Resume</a>}
+    <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <Icon name="menu" />
+    </button>
+  </header>
+</div>

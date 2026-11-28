@@ -1,0 +1,23 @@
+---
+// Footer text and links come from src/data/site.json (edited at /admin).
+import site from "../data/site.json";
+import { inlineFormat } from "../lib/format";
+const home = import.meta.env.BASE_URL;
+---
+
+<footer>
+  <div class="wrap foot">
+    <span>
+      {site.copyright}
+      {site.footerNote && <span class="foot-note"> · <Fragment set:html={inlineFormat(site.footerNote)} /></span>}
+    </span>
+    <nav aria-label="Footer">
+      {site.github && <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+      {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+      {site.email && <a href={`mailto:${site.email}`}>Email</a>}
+      {site.resume && <a href={site.resume}>Resume</a>}
+      <a href={`${home}admin/index.html`} rel="nofollow">Admin</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>

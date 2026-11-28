@@ -5,13 +5,10 @@
     "headlineHighlight": "health-tech systems",
     "headlineEnd": "& AI-powered features.",
     "intro": "I'm **Abhishek Singh** — a backend software engineer at *Policybazaar*, building Java and Spring Boot services for DocPrime's healthcare and wellness platform. I work across APIs, data models, partner integrations, and AI-powered health features.",
-    "resumeLabel": "Download Resume",
-    "projectsLabel": "View Projects"
+    "resumeLabel": "Download Resume"
   },
   "terminal": {
-    "filename": "ConsultationController.java",
-    "tagline": "Spring Boot · MySQL · AI",
-    "code": "@RestController\n@RequestMapping(\"/api/v1/consultations\")\npublic class ConsultationController {\n\n  @PostMapping(\"/book\")\n  public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest req) {\n    // Integrate partners, persist health data, explain results with AI\n    return ResponseEntity.ok(bookingService.process(req));\n  }\n}"
+    "title": "abhishek@docprime: ~"
   },
   "stats": [
     {
@@ -31,47 +28,13 @@
       "label": "Partners & Mobile Experiences"
     }
   ],
-  "architecture": {
-    "title": "System Architecture",
-    "subtitle": "How I design high-reliability distributed systems",
-    "flowTitle": "Microservice Request Flow",
-    "flowBadge": "Event-Driven",
-    "nodes": [
-      {
-        "label": "Client Apps",
-        "sub": "Web / Mobile"
-      },
-      {
-        "label": "API Gateway",
-        "sub": "JWT + Rate Limit"
-      },
-      {
-        "label": "Spring Boot",
-        "sub": "Business Logic"
-      },
-      {
-        "label": "Kafka + DB",
-        "sub": "PostgreSQL / Redis"
-      }
-    ],
-    "description": "Clean APIs, thoughtful database schemas, secure partner integrations, and AI-assisted health experiences — designed for a production wellness platform.",
-    "stackTitle": "Core Tech Stack",
-    "stack": [
-      "Java",
-      "Spring Boot",
-      "MySQL",
-      "Python",
-      "FastAPI",
-      "Ollama / LLMs",
-      "RAG",
-      "REST APIs",
-      "Git / Bitbucket"
-    ],
-    "stackLinkLabel": "Full Background & Skills →"
+  "work": {
+    "title": "Things I've designed and shipped.",
+    "intro": "Backend microservices, data pipelines, and machine learning systems."
   },
   "experience": {
-    "title": "Work Experience",
-    "linkLabel": "Full Timeline →",
+    "title": "Backend engineering for a production wellness platform.",
+    "intro": "Clean APIs, thoughtful database schemas, secure partner integrations, and AI-assisted health experiences.",
     "items": [
       {
         "role": "Software Engineer (Backend)",
@@ -111,9 +74,23 @@
       }
     ]
   },
-  "featured": {
-    "title": "Featured Projects",
-    "linkLabel": "All Projects →"
+  "stack": {
+    "title": "The tools I reach for.",
+    "intro": "A core stack for backend services, with Python and LLM tooling for the AI work around it.",
+    "items": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Python",
+      "FastAPI",
+      "Ollama / LLMs",
+      "RAG",
+      "REST APIs",
+      "Git / Bitbucket"
+    ]
+  },
+  "education": {
+    "title": "Education & certification."
   },
   "cta": {
     "title": "Ready to build something impactful?",

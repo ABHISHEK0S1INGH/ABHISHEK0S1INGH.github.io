@@ -1,0 +1,27 @@
+---
+// Education and certification cards. The subtitle is split into its date and
+// the institution/issuer, whichever order they were typed in.
+import Icon from "./Icon.astro";
+import { splitWhen } from "../lib/format";
+const { education = [], certifications = [] } = Astro.props;
+type Item = { title: string; subtitle?: string; description?: string };
+const cards = [
+  ...education.map((e: Item) => ({ ...e, kind: "Degree", icon: "degree" })),
+  ...certifications.map((c: Item) => ({ ...c, kind: "Certification", icon: "award" })),
+];
+---
+
+<div class="edu">
+  {cards.map((c) => {
+    const { when, rest } = splitWhen(c.subtitle);
+    return (
+      <article class="card reveal">
+        <span class="kind"><Icon name={c.icon} />{c.kind}</span>
+        <h3>{c.title}</h3>
+        {rest && <p>{rest}</p>}
+        {c.description && <p>{c.description}</p>}
+        {when && <span class="when">{when}</span>}
+      </article>
+    );
+  })}
+</div>

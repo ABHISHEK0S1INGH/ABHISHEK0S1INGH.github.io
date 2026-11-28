@@ -1,0 +1,13 @@
+---
+// Previous / next links for paginated lists.
+const { page, prevLabel = "Newer", nextLabel = "Older" } = Astro.props;
+---
+
+{
+  (page.url.prev || page.url.next) && (
+    <nav class="pager" aria-label="Pagination">
+      {page.url.prev ? <a class="btn" href={page.url.prev}>← {prevLabel}</a> : <span />}
+      {page.url.next ? <a class="btn" href={page.url.next}>{nextLabel} →</a> : <span />}
+    </nav>
+  )
+}

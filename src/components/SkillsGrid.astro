@@ -1,0 +1,19 @@
+---
+// Skill groups as cards. Icons cycle by position.
+import Icon from "./Icon.astro";
+const { groups = [] } = Astro.props;
+const icons = ["server", "pulse", "code", "branch"];
+---
+
+<div class="skills">
+  {groups.map((g: { label: string; skills: string[] }, i: number) => (
+    <article class="card skill reveal">
+      <span class="ico" aria-hidden="true"><Icon name={icons[i % icons.length]} /></span>
+      <h3>{g.label}</h3>
+      <span class="n">{g.skills?.length ?? 0} {g.skills?.length === 1 ? "skill" : "skills"}</span>
+      <ul class="chips">
+        {(g.skills ?? []).map((s) => <li class="chip">{s}</li>)}
+      </ul>
+    </article>
+  ))}
+</div>

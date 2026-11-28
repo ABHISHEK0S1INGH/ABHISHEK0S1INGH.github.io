@@ -10,63 +10,73 @@ const ACCENT = /(?<![*\w])\*(?=[^\s*])([^*]+?)(?<=[^\s*])\*(?![*\w])/g;
 
 /**
  * Inline emphasis for short copy:
- *   **text** -> bold    *text* -> accent colour
+ *   **text** -> <strong>    *text* -> <em class="acc"> (gradient accent)
  * Everything else is escaped, so the result is safe to use with set:html.
  */
 export function inlineFormat(text: string = ""): string {
   // Bold is swapped for placeholders first so the accent rule cannot pair up
   // with the asterisks of a bold marker; nesting (***both***) still works.
-  const accent = (s: string) => s.replace(ACCENT, '<span class="font-medium text-sky-400">$1</span>');
+  const accent = (s: string) => s.replace(ACCENT, '<em class="acc">$1</em>');
   const bold: string[] = [];
   const withBold = escapeHtml(text ?? "").replace(BOLD, (_m, inner) => {
     bold.push(accent(inner));
     return `\u0000${bold.length - 1}\u0000`;
   });
-  return accent(withBold)
-    .replace(/\u0000(\d+)\u0000/g, (_m, i) => `<strong class="font-semibold text-white/90">${bold[Number(i)]}</strong>`);
+  return accent(withBold).replace(/\u0000(\d+)\u0000/g, (_m, i) => `<strong>${bold[Number(i)]}</strong>`);
 }
 
-// Order matters: strings are matched before comments so "//" or "#" inside a
-// string is not treated as a comment.
-//   1 string   "..."  '...'  `...`
-//   2 comment  // ...  (not after ":" or a word char, so URLs survive)
-//              # ...   (only at line start or after whitespace, followed by a space, "!" or end of line)
-//   3 annotation / decorator  @Name
-//   4 keyword
-//   5 class or interface name
-//   6 function or method name being declared or called
-const CODE_TOKENS =
-  /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|((?<![:\w])\/\/.*$|(?<=^|\s)#(?=[ !]|$).*$)|(@\w+)|\b(public|private|protected|class|interface|return|new|static|final|void|if|else|for|while|import|package|def|async|await|const|let|var|function|from|extends|implements|throws|try|catch)\b|(?<=\b(?:class|interface)\s+)(\w+)|(?<![.@\w])([a-z_]\w*)(?=\()/gm;
-
-/** Lightweight syntax colouring for the home page code window. Returns safe HTML. */
-export function highlightCode(code: string = ""): string {
-  // A CMS textarea may save Windows line endings; "$" would not match before "\r".
-  const src = (code ?? "").replace(/\r\n?/g, "\n");
-  let out = "";
-  let last = 0;
-  for (const m of src.matchAll(CODE_TOKENS)) {
-    const [match, str, comment, annotation, keyword, className, fn] = m;
-    const cls = str
-      ? "text-emerald-300"
-      : comment
-        ? "text-slate-500"
-        : annotation
-          ? "text-indigo-400"
-          : keyword
-            ? "text-sky-400"
-            : className
-              ? "text-amber-300"
-              : fn
-                ? "text-blue-300"
-                : "";
-    out += escapeHtml(src.slice(last, m.index));
-    out += `<span class="${cls}">${escapeHtml(match)}</span>`;
-    last = (m.index ?? 0) + match.length;
-  }
-  return out + escapeHtml(src.slice(last));
+/** Escapes text and keeps hyphenated words ("health-tech") on one line. */
+export function noBreakHyphens(text: string = ""): string {
+  return escapeHtml(text ?? "").replace(/\S+-\S+/g, '<span class="nb">$&</span>');
 }
 
 /** mailto: link with an optional subject. */
 export function mailto(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
 }
+
+/** "Aisha — Biometric Health Assistant" -> "aisha"; "Real Estate Price Predictor" -> "real-estate-price-predictor". */
+export function slugify(title: string = ""): string {
+  const head = (title ?? "").split(/\s[—–|:]\s/)[0];
+  return (
+    head
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "item"
+  );
+}
+
+/** Unique slugs for a list of titles, in order (a repeated title gets "-2", "-3"...). */
+export function uniqueSlugs(titles: string[]): string[] {
+  const seen = new Map<string, number>();
+  return titles.map((t) => {
+    const s = slugify(t);
+    const n = (seen.get(s) ?? 0) + 1;
+    seen.set(s, n);
+    return n === 1 ? s : `${s}-${n}`;
+  });
+}
+
+/**
+ * Splits "2021 – 2025 · University" or "Issuer · Apr 2024 – Sep 2024" into the
+ * part that looks like a date and the rest, whichever order they were typed in.
+ */
+export function splitWhen(subtitle: string = ""): { when: string; rest: string } {
+  const parts = (subtitle ?? "").split(/\s+[·|]\s+/).map((p) => p.trim()).filter(Boolean);
+  const isDate = (p: string) => /\b(19|20)\d{2}\b|\bpresent\b|\bongoing\b/i.test(p);
+  const when = parts.filter(isDate).join(" · ");
+  const rest = parts.filter((p) => !isDate(p)).join(" · ");
+  return { when, rest };
+}
+
+/** Short call-to-action text for an outbound project link. */
+export function linkLabel(url: string = ""): string {
+  if (/github\.com/i.test(url)) return "View on GitHub";
+  if (/linkedin\.com/i.test(url)) return "Find me on LinkedIn";
+  if (/^mailto:/i.test(url)) return "Email me";
+  return "View project";
+}
+
+/** True for links that leave the site. */
+export const isExternal = (url: string = "") => /^https?:\/\//i.test(url);
