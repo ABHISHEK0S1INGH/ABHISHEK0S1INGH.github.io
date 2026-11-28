@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import site from "../data/site.json";
 ---
 
 <header class="sticky lg:hidden top-0 z-30 px-4 py-2">
@@ -11,7 +12,7 @@ import ThemeToggle from "./ThemeToggle.astro";
         </svg>
       </label>
       <a href={import.meta.env.BASE_URL} class="text-sm font-semibold text-white/90 tracking-tight">
-        Abhishek Singh
+        {site.name}
       </a>
     </div>
     <ThemeToggle />
