@@ -1,13 +1,15 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://abhishek0s1ingh.github.io',
   base: '/',
-  integrations: [mdx(), sitemap(), tailwind()],
+  integrations: [mdx(), sitemap()],
+  // Astro 7 defaults to 'jsx' whitespace handling, which drops the space
+  // between text and an inline element on the next line ("at<span>...").
+  compressHTML: true,
   // Hide the Astro Dev Toolbar during development
   devToolbar: { enabled: false },
   // Build configuration for optimal GitHub Pages deployment
