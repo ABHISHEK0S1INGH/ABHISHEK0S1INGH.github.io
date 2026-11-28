@@ -1,67 +1,45 @@
 ---
 import { type StoreSchema } from "../content.config";
 import BaseLayout from "./BaseLayout.astro";
-import dayjs from "dayjs";
-import localizedFormat from "dayjs/plugin/localizedFormat";
+import Aurora from "../components/Aurora.astro";
+import Icon from "../components/Icon.astro";
 
 export interface Props extends StoreSchema {}
 
-const {
-  title,
-  description,
-  updatedDate,
-  heroImage,
-  pricing,
-  oldPricing,
-  checkoutUrl,
-  badge,
-  custom_link,
-  custom_link_label,
-} = Astro.props;
-
-dayjs.extend(localizedFormat);
-const displayDate = dayjs(updatedDate).format("ll");
-// Using standard <img> for string paths in /public
+const { title, description, heroImage, pricing, oldPricing, checkoutUrl, badge, custom_link, custom_link_label } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} image={heroImage}>
-  <main class="md:flex md:justify-center">
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && (
-        <img
-          width={750}
-          height={422}
-          src={heroImage.startsWith('/') ? `${import.meta.env.BASE_URL}${heroImage}` : heroImage}
-          alt={title}
-          loading="lazy"
-          class="w-full mb-6"
-          onerror={`this.onerror=null;this.src='${import.meta.env.BASE_URL}/post_img.webp';`}
-        />
-      )}
-      <div class="">
-        <h1 class="title my-2 text-4xl font-bold">
-          {title}
-          {badge && <div class="badge badge-secondary mx-2">{badge}</div>}
-        </h1>
-        <div class="flex place-content-between items-center">
-          <div class="grow md:grow-0">
-            <span class="text-xl mr-1"> {pricing}</span>
-            <span class="text-md opacity-50 line-through">{oldPricing}</span>
-          </div>
-          <div>
-            {
-              custom_link && (
-                <a class="btn btn-outline grow md:grow-0 ml-4" href={custom_link} target="_blank">
-                  {custom_link_label}
-                </a>
-              )
-            }
-            <a class="btn btn-primary grow md:grow-0 ml-4" href={checkoutUrl} target="_blank">Buy Now</a>
-          </div>
+  <div class="page">
+    <Aurora />
+    <div class="wrap">
+      <article class="article">
+        <header class="article-head">
+          <a class="back" href="/store"><Icon name="back" />Store</a>
+          {badge && <span class="badge">{badge}</span>}
+          <h1>{title}</h1>
+          {(pricing || oldPricing) && (
+            <span class="price">
+              {pricing}
+              {oldPricing && <s>{oldPricing}</s>}
+            </span>
+          )}
+          {(checkoutUrl || custom_link) && (
+            <div class="actions">
+              {checkoutUrl && (
+                <a class="btn btn-primary" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Buy now</a>
+              )}
+              {custom_link && (
+                <a class="btn" href={custom_link} target="_blank" rel="noopener noreferrer">{custom_link_label || "Learn more"}</a>
+              )}
+            </div>
+          )}
+        </header>
+        {heroImage && <img class="cover" src={heroImage} alt="" width="750" height="422" />}
+        <div class="prose">
+          <slot />
         </div>
-      </div>
-      <div class="divider my-2"></div>
-      <slot />
-    </article>
-  </main>
+      </article>
+    </div>
+  </div>
 </BaseLayout>

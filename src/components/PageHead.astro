@@ -1,0 +1,15 @@
+---
+// Heading block for inner pages: optional back link, small label, title, intro.
+import Icon from "./Icon.astro";
+const { eyebrow, title, intro, back = true } = Astro.props;
+---
+
+<div class="page-head">
+  {back && (
+    <a class="back" href={import.meta.env.BASE_URL}><Icon name="back" />Home</a>
+  )}
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <h1>{title}</h1>
+  {intro && <p>{intro}</p>}
+  <slot />
+</div>

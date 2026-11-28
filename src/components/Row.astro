@@ -1,0 +1,30 @@
+---
+// A horizontal card used for blog posts, store items and services.
+import Icon from "./Icon.astro";
+import { isExternal } from "../lib/format";
+const { title, url, image, description, badge, meta, tags = [], tagBase, cta = "Read more" } = Astro.props;
+const ext = isExternal(url);
+---
+
+<article class:list={["card lift row reveal", { "no-img": !image }]}>
+  {image && <img src={image} alt="" width="400" height="250" loading="lazy" />}
+  <div class="row-body">
+    {(badge || meta) && (
+      <div class="row-top">
+        {badge && <span class="badge">{badge}</span>}
+        {meta && <span class="meta">{meta}</span>}
+      </div>
+    )}
+    <h2><a href={url} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>{title}</a></h2>
+    {description && <p>{description}</p>}
+    <slot />
+    {tags?.length > 0 && (
+      <ul class="chips" aria-label="Tags">
+        {tags.map((t: string) => (
+          <li>{tagBase ? <a class="chip" href={`${tagBase}${t}`}>{t}</a> : <span class="chip">{t}</span>}</li>
+        ))}
+      </ul>
+    )}
+    <span class="go">{cta}<Icon name="arrow" /></span>
+  </div>
+</article>

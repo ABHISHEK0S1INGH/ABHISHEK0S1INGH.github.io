@@ -1,97 +1,64 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TimeLineElement from "../components/cv/TimeLine.astro";
+import Page from "../components/Page.astro";
+import Icon from "../components/Icon.astro";
+import SkillsGrid from "../components/SkillsGrid.astro";
+import EducationGrid from "../components/EducationGrid.astro";
 import site from "../data/site.json";
 import cv from "../data/cv.json";
 
 // Content for this page is edited at /admin (src/data/cv.json).
-const skillColors = ["text-sky-400", "text-emerald-400", "text-purple-400", "text-amber-400"];
+const experience = cv.experience ?? [];
+const skills = cv.skills ?? [];
+const hasEducation = (cv.education?.length ?? 0) + (cv.certifications?.length ?? 0) > 0;
 ---
 
-<BaseLayout title={`Resume | ${site.name}`} sideBarActiveItemID="cv">
-  <div class="space-y-8 pb-12">
-
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-white/10">
-      <div>
-        <h1 class="text-3xl font-extrabold text-white">{cv.title}</h1>
-        <p class="text-sm text-white/50 mt-1">{cv.subtitle}</p>
+<BaseLayout title={`Resume | ${site.name}`}>
+  <Page eyebrow="Resume" title={cv.title} intro={cv.subtitle}>
+    {site.resume && (
+      <div class="actions" slot="head">
+        <a class="btn btn-primary" href={site.resume}><Icon name="download" />{cv.downloadLabel || "Download PDF"}</a>
       </div>
-      <a
-        href={site.resume}
-        target="_blank" rel="noopener"
-        class="liquid-glass-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold w-fit"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-        </svg>
-        {cv.downloadLabel}
-      </a>
-    </div>
+    )}
 
-    <!-- Summary -->
     {cv.summary && (
-      <div class="liquid-glass-card p-5 space-y-2">
-        <h2 class="text-lg font-bold text-white">{cv.summaryTitle}</h2>
-        <p class="text-sm text-white/70 leading-relaxed">{cv.summary}</p>
+      <div class="card pad reveal">
+        <h2>{cv.summaryTitle || "Summary"}</h2>
+        <p>{cv.summary}</p>
       </div>
     )}
 
-    <!-- Experience -->
-    {cv.experience.length > 0 && (
-      <div class="space-y-3">
-        <h2 class="text-2xl font-bold text-white">Experience</h2>
-        <div class="time-line-container space-y-1">
-          {cv.experience.map((item) => (
-            <TimeLineElement title={item.title} subtitle={item.subtitle}>{item.description}</TimeLineElement>
-          ))}
-        </div>
-      </div>
-    )}
-
-    <!-- Education -->
-    {cv.education.length > 0 && (
-      <div class="space-y-3">
-        <h2 class="text-2xl font-bold text-white">Education</h2>
-        <div class="time-line-container">
-          {cv.education.map((item) => (
-            <TimeLineElement title={item.title} subtitle={item.subtitle}>{item.description}</TimeLineElement>
-          ))}
-        </div>
-      </div>
-    )}
-
-    <!-- Certifications -->
-    {cv.certifications.length > 0 && (
-      <div class="space-y-3">
-        <h2 class="text-2xl font-bold text-white">Certifications</h2>
-        {cv.certifications.map((item) => (
-          <div class="liquid-glass-card p-4">
-            <div class="font-semibold text-white">{item.title}</div>
-            <div class="text-sm text-sky-400">{item.subtitle}</div>
-          </div>
-        ))}
-      </div>
-    )}
-
-    <!-- Skills -->
-    {cv.skills.length > 0 && (
-      <div class="space-y-3">
-        <h2 class="text-2xl font-bold text-white">Technical Skills</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {cv.skills.map(({ label, skills }, i) => (
-            <div class="liquid-glass-card p-4 space-y-3">
-              <div class={`text-xs font-bold uppercase tracking-widest ${skillColors[i % skillColors.length]}`}>{label}</div>
-              <div class="flex flex-wrap gap-1.5">
-                {skills.map((s) => (
-                  <span class="liquid-glass-pill px-2.5 py-1 text-xs text-white/65">{s}</span>
-                ))}
+    {experience.length > 0 && (
+      <section aria-labelledby="cv-exp">
+        <div class="sub-head"><h2 id="cv-exp">Experience</h2></div>
+        <ol class="timeline">
+          {experience.map((job, i) => (
+            <li class:list={["job reveal", { now: i === 0 }]}>
+              <div class="card">
+                <div class="job-head">
+                  <h3>{job.title}</h3>
+                  {job.subtitle && <span class="period">{job.subtitle}</span>}
+                </div>
+                {job.description && <p class="sum">{job.description}</p>}
               </div>
-            </div>
+            </li>
           ))}
-        </div>
-      </div>
+        </ol>
+      </section>
     )}
 
-  </div>
+    {skills.length > 0 && (
+      <section aria-labelledby="cv-skills">
+        <div class="sub-head"><h2 id="cv-skills">Technical skills</h2></div>
+        <SkillsGrid groups={skills} />
+      </section>
+    )}
+
+    {hasEducation && (
+      <section aria-labelledby="cv-edu">
+        <div class="sub-head"><h2 id="cv-edu">Education &amp; certification</h2></div>
+        <EducationGrid education={cv.education ?? []} certifications={cv.certifications ?? []} />
+      </section>
+    )}
+  </Page>
 </BaseLayout>

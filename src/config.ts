@@ -7,4 +7,3 @@ import site from "./data/site.json";
 export const SITE_TITLE = site.seoTitle;
 export const SITE_DESCRIPTION = site.seoDescription;
 export const GENERATE_SLUG_FROM_TITLE = true
-export const TRANSITION_API = true

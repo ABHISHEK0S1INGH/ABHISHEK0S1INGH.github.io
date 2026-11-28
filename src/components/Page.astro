@@ -1,0 +1,16 @@
+---
+// Shell for inner pages: background glow, page width and heading block.
+import Aurora from "./Aurora.astro";
+import PageHead from "./PageHead.astro";
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<div class="page">
+  <Aurora />
+  <div class="wrap">
+    <PageHead eyebrow={eyebrow} title={title} intro={intro}>
+      <slot name="head" />
+    </PageHead>
+    <slot />
+  </div>
+</div>

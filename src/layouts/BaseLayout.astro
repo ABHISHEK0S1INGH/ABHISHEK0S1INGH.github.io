@@ -1,55 +1,208 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import SideBar from "../components/SideBar.astro";
-import { ClientRouter } from "astro:transitions";
-import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../config";
 
-const {
-  image,
-  title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
-  includeSidebar = true,
-  sideBarActiveItemID,
-  ogType,
-} = Astro.props;
+const { image, title = SITE_TITLE, description = SITE_DESCRIPTION, ogType } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang="en">
   <head>
     <BaseHead title={title} description={description} image={image} ogType={ogType} />
-    {TRANSITION_API && <ClientRouter />}
     <script is:inline>
-      const theme = localStorage.getItem("theme") || "night";
-      document.documentElement.setAttribute("data-theme", theme);
-      document.addEventListener("astro:after-swap", () => {
-        document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "night");
-      });
+      /* Runs before paint: marks the document as script-capable (hidden "reveal"
+         states only exist when JS can undo them) and applies a saved theme. */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if ("IntersectionObserver" in window) d.classList.add("io");
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
     </script>
   </head>
-  <body class="min-h-screen overflow-x-clip antialiased selection:bg-cyan-400/30">
-    <!-- Animated Liquid Orbs -->
-    <div class="liquid-canvas" aria-hidden="true">
-      <div class="liquid-orb-1"></div>
-      <div class="liquid-orb-2"></div>
-      <div class="liquid-orb-3"></div>
-    </div>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Gradient shared by the inline charts -->
+    <svg class="vh" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#8f7bff"></stop><stop offset="1" stop-color="#3fd3ea"></stop></linearGradient>
+      </defs>
+    </svg>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
 
-    <!-- Layout -->
-    <div class="drawer lg:drawer-open relative z-10 liquid-shell">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
-      <div class="drawer-content flex min-w-0 flex-col min-h-screen">
-        <Header title={SITE_TITLE} />
-        <div class="flex min-w-0 grow justify-center">
-          <main class="min-w-0 w-full max-w-full p-4 pt-6 sm:p-6 lg:max-w-[980px]">
-            <slot />
-          </main>
-        </div>
-        <Footer />
-      </div>
-      {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
-    </div>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+
+        /* Theme toggle: overrides the system setting in both directions. */
+        var themeBtn = document.getElementById("theme");
+        var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+        function current() {
+          var t = root.getAttribute("data-theme");
+          return t ? t : mq && mq.matches ? "dark" : "light";
+        }
+        function label() {
+          themeBtn.setAttribute("aria-label", "Switch to " + (current() === "dark" ? "light" : "dark") + " theme");
+        }
+        themeBtn.addEventListener("click", function () {
+          var next = current() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          label();
+        });
+        if (mq && mq.addEventListener) mq.addEventListener("change", label);
+        label();
+
+        /* Mobile menu */
+        var nav = document.getElementById("nav");
+        var menu = document.getElementById("menu");
+        function setMenu(open) {
+          nav.classList.toggle("open", open);
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        menu.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+        document.getElementById("nav-links").addEventListener("click", function (e) {
+          if (e.target.closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
+        });
+
+        /* Scroll reveals (the hidden state only exists when IntersectionObserver is available). */
+        var items = [].slice.call(document.querySelectorAll(".reveal"));
+        if ("IntersectionObserver" in window) {
+          var show = function (el) {
+            if (el.classList.contains("in")) return;
+            el.classList.add("in");
+            setTimeout(function () { el.classList.remove("reveal", "in"); el.style.removeProperty("--d"); }, 1200);
+          };
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+          items.forEach(function (el) {
+            var sibs = [].slice.call(el.parentNode.children).filter(function (c) { return c.classList.contains("reveal"); });
+            el.style.setProperty("--d", Math.min(sibs.indexOf(el) * 80, 320) + "ms");
+            io.observe(el);
+          });
+          /* Safety net: never leave anything hidden. */
+          window.addEventListener("load", function () {
+            setTimeout(function () {
+              items.forEach(function (el) {
+                if (el.classList.contains("reveal") && el.getBoundingClientRect().top < window.innerHeight) show(el);
+              });
+            }, 1200);
+          });
+        }
+
+        /* Hero terminal: the whole session is already in the markup; this only reveals it. */
+        var term = document.getElementById("term");
+        var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (term && !calm) {
+          var lines = [].slice.call(term.querySelectorAll(".ln"));
+          var cmds = [].slice.call(term.querySelectorAll(".typed"));
+          var lastLine = lines[lines.length - 1];
+          var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+          var started = false, finished = false, tio = null;
+          var finish = function () {
+            if (finished) return;
+            finished = true;
+            if (tio) tio.disconnect();
+            term.classList.remove("typing");
+            lines.forEach(function (l) { l.classList.remove("on", "active"); });
+            cmds.forEach(function (t) { t.style.removeProperty("max-width"); });
+            lastLine.classList.add("active");
+            term.removeEventListener("click", finish);
+            term.removeEventListener("focusin", finish);
+            term.removeEventListener("keydown", finish);
+            document.removeEventListener("keydown", onEsc);
+            if (document.activeElement === term) term.addEventListener("blur", function () { term.removeAttribute("tabindex"); }, { once: true });
+            else term.removeAttribute("tabindex");
+          };
+          var onEsc = function (e) { if (e.key === "Escape") finish(); };
+          /* The session is a timeline of small steps played against the clock, so a slow or
+             throttled page still ends on time (about 4.5s) instead of drifting. */
+          var plan = [], at = 300;
+          var add = function (fn) { plan.push({ at: at, run: fn }); };
+          lines.forEach(function (line) {
+            if (line === lastLine) return;
+            var t = line.querySelector(".typed");
+            if (!t) {
+              add(function () { line.classList.add("on"); });
+              at += 110;
+              return;
+            }
+            add(function () { line.classList.add("on", "active"); });
+            at += 220;
+            t.textContent.split("").forEach(function (ch, i) {
+              add(function () { t.style.maxWidth = (i + 1) + "ch"; });
+              at += 34 + Math.random() * 40;
+            });
+            at += 130;
+            add(function () { line.classList.remove("active"); });
+          });
+          var total = at, next = 0, t0 = 0;
+          var frame = function () {
+            if (finished) return;
+            var now = Date.now() - t0;
+            while (next < plan.length && plan[next].at <= now) plan[next++].run();
+            if (now >= total) finish();
+            else raf(frame);
+          };
+          var start = function () {
+            if (started || finished) return;
+            started = true;
+            if (tio) tio.disconnect();
+            t0 = Date.now();
+            raf(frame);
+          };
+          /* Waiting state: an empty prompt with the cursor, every other line holding its space. */
+          lastLine.classList.remove("active");
+          cmds.forEach(function (t) { t.style.maxWidth = "0ch"; });
+          lines[0].classList.add("on", "active");
+          term.classList.add("typing");
+          term.setAttribute("tabindex", "0");
+          term.addEventListener("click", finish);
+          term.addEventListener("focusin", finish);
+          term.addEventListener("keydown", finish);
+          document.addEventListener("keydown", onEsc);
+          if ("IntersectionObserver" in window) {
+            tio = new IntersectionObserver(function (entries) {
+              if (entries.some(function (en) { return en.isIntersecting; })) start();
+            }, { threshold: 0.3 });
+            tio.observe(term);
+          } else {
+            start();
+          }
+        }
+
+        /* Cursor-following highlight on cards. */
+        if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+          [].forEach.call(document.querySelectorAll(".card"), function (card) {
+            var raf = 0, x = 0, y = 0;
+            card.addEventListener("pointermove", function (e) {
+              x = e.clientX; y = e.clientY;
+              if (raf) return;
+              raf = requestAnimationFrame(function () {
+                var r = card.getBoundingClientRect();
+                card.style.setProperty("--mx", (x - r.left) + "px");
+                card.style.setProperty("--my", (y - r.top) + "px");
+                raf = 0;
+              });
+            });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
