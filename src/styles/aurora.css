@@ -130,7 +130,9 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* `clip`, not `hidden`: `hidden` here makes <body> a scroll container that
+     never scrolls, and the sticky nav then scrolls away with the page. */
+  overflow-x: clip;
 }
 img, svg { max-width: 100%; }
 img { display: block; object-fit: cover; }
